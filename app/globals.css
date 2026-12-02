@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-signal: var(--signal);
+  --color-surface: var(--surface);
+
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+/*
+ * Cockpit instrument palette.
+ * Deep blue-gray chassis, warm amber signal, warm off-white readout.
+ * Total: 3 neutrals + 1 accent + 1 alert.
+ */
+:root {
+  color-scheme: dark;
+
+  --background: oklch(0.185 0.014 252);
+  --foreground: oklch(0.935 0.006 85);
+
+  --surface: oklch(0.222 0.016 252);
+  --card: oklch(0.222 0.016 252);
+  --card-foreground: oklch(0.935 0.006 85);
+  --popover: oklch(0.248 0.017 252);
+  --popover-foreground: oklch(0.935 0.006 85);
+
+  --primary: oklch(0.775 0.145 66);
+  --primary-foreground: oklch(0.205 0.03 60);
+  --signal: oklch(0.775 0.145 66);
+
+  --secondary: oklch(0.275 0.016 252);
+  --secondary-foreground: oklch(0.935 0.006 85);
+  --muted: oklch(0.265 0.015 252);
+  --muted-foreground: oklch(0.655 0.014 252);
+  --accent: oklch(0.31 0.019 252);
+  --accent-foreground: oklch(0.955 0.006 85);
+
+  --destructive: oklch(0.615 0.19 24);
+  --destructive-foreground: oklch(0.97 0.01 30);
+
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.775 0.145 66);
+
+  --radius: 0.375rem;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Slim instrument-style scrollbars for the dense console panels. */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-foreground);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
